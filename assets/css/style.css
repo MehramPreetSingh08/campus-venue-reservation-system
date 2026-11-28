@@ -1,0 +1,1072 @@
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f7fb;
+    color: #1f2937;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #374151;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #2563eb;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.nav-btn,
+.primary-btn,
+.secondary-btn,
+.submit-booking-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+        box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.nav-btn,
+.primary-btn,
+.submit-booking-btn {
+    background-color: #2563eb;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
+}
+
+.nav-btn:hover,
+.primary-btn:hover,
+.submit-booking-btn:hover {
+    background-color: #1d4ed8;
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background-color: #fff;
+    border-color: #bfdbfe;
+    color: #1d4ed8;
+}
+
+.secondary-btn:hover {
+    background-color: #eff6ff;
+    border-color: #93c5fd;
+    transform: translateY(-2px);
+}
+
+.nav-btn:active,
+.primary-btn:active,
+.secondary-btn:active,
+.submit-booking-btn:active {
+    transform: translateY(0);
+}
+
+.nav-btn:focus-visible,
+.primary-btn:focus-visible,
+.secondary-btn:focus-visible,
+.submit-booking-btn:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.submit-booking-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px 20px;
+    font-size: 16px;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    padding: 100px 7%;
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #2563eb;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #6b7280;
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+section {
+    padding: 70px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    color: #6b7280;
+}
+
+/* =========================
+   VENUE CARDS
+========================= */
+
+.venue-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.venue-card {
+    background-color: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    transition: 0.3s;
+}
+
+.venue-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.venue-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.venue-card-content {
+    padding: 25px;
+}
+
+.venue-card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.venue-card p {
+    color: #6b7280;
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+/* =========================
+   BOOKING FORM
+========================= */
+
+.booking-form {
+    max-width: 700px;
+    margin: auto;
+    background-color: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background-color: #111827;
+    color: white;
+    padding: 40px 7%;
+    text-align: center;
+}
+
+footer p {
+    color: #9ca3af;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+    .venue-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 60px 7%;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .venue-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 50px 5%;
+    }
+
+    .booking-form {
+        padding: 25px;
+    }
+}
+
+/* ================================
+   BOOKING SUCCESS MESSAGE
+================================ */
+
+.booking-success {
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    color: #166534;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 20px;
+    text-align: center;
+    animation: fadeIn 0.4s ease;
+}
+
+.booking-success h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.booking-success p {
+    margin: 8px 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+/* Tablets */
+@media screen and (max-width: 1024px) {
+
+    .navbar {
+        padding: 15px 30px;
+    }
+
+    .hero-content {
+        padding: 40px 20px;
+    }
+
+    .booking-container,
+    .admin-container {
+        width: 95%;
+    }
+
+}
+
+/* Mobile Phones */
+@media screen and (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+    }
+
+    .hero-content {
+        padding: 30px 15px;
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: 35px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .booking-container {
+        padding: 20px;
+        width: 95%;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .admin-table-container {
+        overflow-x: auto;
+    }
+
+    .booking-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    button {
+        max-width: 100%;
+    }
+
+}
+
+/* Small Mobile Phones */
+@media screen and (max-width: 480px) {
+
+    .hero-content h1 {
+        font-size: 28px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .booking-container {
+        padding: 15px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+}
+/* VENUE SEARCH BAR */
+
+.venue-search {
+    max-width: 500px;
+    margin: 30px auto;
+}
+
+.venue-search input {
+    width: 100%;
+    padding: 15px 20px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.venue-search input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+/* ==========================================
+   VENUE SECTION - PROFESSIONAL DESIGN
+========================================== */
+
+.venues-section {
+    padding: 80px 8%;
+    background: #f4f7fc;
+}
+
+/* Section Heading */
+.venues-section .section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.venues-section .section-tag {
+    color: #2563eb;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.venues-section .section-heading h2 {
+    font-size: 38px;
+    font-weight: 800;
+    color: #172554;
+    margin: 15px 0;
+}
+
+.venues-section .section-heading p {
+    color: #64748b;
+    font-size: 17px;
+}
+
+/* Venue Search */
+.venue-search {
+    max-width: 600px;
+    margin: 30px auto;
+}
+
+.venue-search input {
+    width: 100%;
+    padding: 17px 22px;
+    border: 1px solid #dbe3ef;
+    border-radius: 14px;
+    background: white;
+    font-size: 16px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+    transition: 0.3s ease;
+}
+
+.venue-search input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+/* Venue Filters */
+.venue-filters {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 30px 0 40px;
+}
+
+.filter-btn {
+    padding: 12px 24px;
+    border: 1px solid #dbe3ef;
+    border-radius: 30px;
+    background: white;
+    color: #475569;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    background: #eff6ff;
+    color: #2563eb;
+    border-color: #2563eb;
+    transform: translateY(-2px);
+}
+
+.filter-btn.active {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.25);
+}
+
+/* Venue Cards */
+.venue-card {
+    background: white;
+    border-radius: 22px;
+    padding: 28px;
+    border: 1px solid #e5eaf2;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+    transition: all 0.35s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.venue-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+    border-color: #bfdbfe;
+}
+
+/* Venue Name */
+.venue-card h3 {
+    color: #172554;
+    font-size: 24px;
+    font-weight: 800;
+    margin: 12px 0 18px;
+}
+
+/* Venue Information */
+.venue-card p {
+    color: #475569;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 12px 0;
+}
+
+/* Venue Location */
+.venue-card p:first-of-type {
+    color: #64748b;
+}
+
+/* Capacity and Equipment */
+.venue-card p:nth-of-type(2) {
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 20px;
+    border: 1px solid #e2e8f0;
+}
+
+/* Book Venue Button */
+.venue-card button {
+    width: 100%;
+    padding: 14px 20px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.venue-card button:hover {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .venues-section {
+        padding: 50px 5%;
+    }
+
+    .venues-section .section-heading h2 {
+        font-size: 30px;
+    }
+
+    .venue-card {
+        padding: 22px;
+    }
+
+    .venue-card h3 {
+        font-size: 21px;
+    }
+
+    .venue-filters {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+}
+/* BOOKING FORM BUTTON */
+.booking-form button[type="submit"] {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+    margin-top: 20px;
+}
+
+.booking-form button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+}
+/* ==========================================
+   FINAL RESPONSIVE DESIGN
+========================================== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+
+    .venues-section {
+        padding: 60px 5%;
+    }
+
+    .booking-container,
+    .admin-container {
+        width: 95%;
+        margin: 30px auto;
+    }
+
+    .venue-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+    /* Navigation */
+    .navbar {
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+    }
+
+    /* Hero Section */
+    .hero-content {
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    /* Venue Section */
+    .venues-section {
+        padding: 40px 5%;
+    }
+
+    .venues-section h2 {
+        font-size: 28px;
+    }
+
+    .venue-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .venue-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Search */
+    .venue-search {
+        width: 100%;
+    }
+
+    .venue-search input {
+        box-sizing: border-box;
+    }
+
+    /* Filters */
+    .venue-filters {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+
+    /* Booking Form */
+    .booking-container {
+        width: 95%;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .booking-container input,
+    .booking-container select,
+    .booking-container textarea {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Admin Dashboard */
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-table-container {
+        overflow-x: auto;
+    }
+
+    .admin-table {
+        min-width: 750px;
+    }
+
+    /* Buttons */
+    button {
+        max-width: 100%;
+    }
+
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 27px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .nav-links {
+        gap: 8px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .booking-container {
+        padding: 15px;
+    }
+
+    .venue-card {
+        padding: 20px;
+    }
+
+    .venue-card h3 {
+        font-size: 20px;
+    }
+
+    .filter-btn {
+        padding: 8px 12px;
+    }
+
+}
+/* ==========================================
+   ADMIN DASHBOARD FINAL POLISH
+========================================== */
+
+/* Booking Status */
+.booking-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+/* Admin Action Buttons */
+.admin-table button,
+table button {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 6px;
+    margin: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* Approve Button */
+.admin-table button:first-of-type,
+table button:first-of-type {
+    background-color: #16a34a;
+    color: white;
+}
+
+.admin-table button:first-of-type:hover,
+table button:first-of-type:hover {
+    background-color: #15803d;
+}
+
+/* Reject Button */
+.admin-table button:nth-of-type(2),
+table button:nth-of-type(2) {
+    background-color: #f59e0b;
+    color: white;
+}
+
+.admin-table button:nth-of-type(2):hover,
+table button:nth-of-type(2):hover {
+    background-color: #d97706;
+}
+
+/* Delete Button */
+.admin-table button:last-of-type,
+table button:last-of-type {
+    background-color: #dc2626;
+    color: white;
+}
+
+.admin-table button:last-of-type:hover,
+table button:last-of-type:hover {
+    background-color: #b91c1c;
+}
+
+/* Table Hover Effect */
+table tbody tr {
+    transition: 0.2s ease;
+}
+
+table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Admin Dashboard Heading */
+.admin-container h1 {
+    color: #1e293b;
+}
+
+/* Statistics Cards */
+.stat-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* ==========================================
+   PROFESSIONAL FOOTER
+========================================== */
+
+.site-footer {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 50px 5% 20px;
+    margin-top: 60px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.footer-section h2 {
+    color: #60a5fa;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.footer-section h3 {
+    color: white;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.footer-section p {
+    color: #cbd5e1;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+.footer-section a {
+    display: block;
+    color: #cbd5e1;
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: 0.3s;
+}
+
+.footer-section a:hover {
+    color: #60a5fa;
+    transform: translateX(4px);
+}
+
+.footer-bottom {
+    border-top: 1px solid #334155;
+    margin-top: 40px;
+    padding-top: 20px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #94a3b8;
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+/* Mobile Footer */
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .site-footer {
+        padding: 40px 20px 20px;
+    }
+}

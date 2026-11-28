@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Venue Reservation System</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">Campus<span>Reserve</span></div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#venues">Venues</a>
+            <a href="#booking">Book Venue</a>
+            <a href="#my-bookings">My Bookings</a>
+            <a href="admin.html">Admin Dashboard</a>
+        </div>
+
+        <button class="nav-btn" onclick="scrollToBooking()">Book Now</button>
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="hero-tag">CAMPUS VENUE MANAGEMENT</p>
+
+            <h1>Find the Perfect<br>
+                <span>Space for Your Event</span>
+            </h1>
+
+            <p class="hero-description">
+                Discover, check availability, and reserve campus venues
+                for meetings, workshops, seminars, and events.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="primary-btn" onclick="scrollToVenues()">
+                    Explore Venues
+                </button>
+
+                <button class="secondary-btn" onclick="scrollToBooking()">
+                    Reserve a Venue
+                </button>
+            </div>
+        </div>
+
+        <div class="hero-stats">
+            <div class="stat">
+                <h2>10+</h2>
+                <p>Available Venues</p>
+            </div>
+
+            <div class="stat">
+                <h2>500+</h2>
+                <p>Student Capacity</p>
+            </div>
+
+            <div class="stat">
+                <h2>24/7</h2>
+                <p>Booking Access</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- VENUES SECTION -->
+    <section class="venues-section" id="venues">
+
+        <div class="section-heading">
+            <p class="section-tag">EXPLORE CAMPUS SPACES</p>
+            <h2>Available Venues</h2>
+            <p>Choose the perfect venue for your upcoming event.</p>
+        </div>
+
+        <div class="venue-search">
+    <input 
+        type="text" 
+        id="venueSearch" 
+        placeholder="Search venues by name..."
+        oninput="searchVenues()"
+    >
+</div>
+
+        <div class="venue-filters">
+            <button class="filter-btn active" onclick="filterVenues('all')">
+                All Venues
+            </button>
+
+            <button class="filter-btn" onclick="filterVenues('auditorium')">
+                Auditorium
+            </button>
+
+            <button class="filter-btn" onclick="filterVenues('classroom')">
+                Classrooms
+            </button>
+
+            <button class="filter-btn" onclick="filterVenues('meeting')">
+                Meeting Rooms
+            </button>
+        </div>
+
+        <div class="venue-grid" id="venueGrid">
+
+            <!-- VENUE 1 -->
+            <div class="venue-card" data-category="auditorium">
+                <div class="venue-image">
+                    <div class="venue-badge">Popular</div>
+                    <div class="venue-icon">🏛️</div>
+                </div>
+
+                <div class="venue-content">
+                    <h3>Main Auditorium</h3>
+                    <p class="venue-location">📍 Block 1, Main Campus</p>
+
+                    <div class="venue-details">
+                        <span>👥 500 Capacity</span>
+                        <span>🎤 Audio System</span>
+                    </div>
+
+                    <div class="equipment">
+                        <span>Projector</span>
+                        <span>Microphone</span>
+                        <span>AC</span>
+                    </div>
+
+                    <button class="venue-book-btn"
+                        onclick="selectVenue('Main Auditorium')">
+                        Book This Venue
+                    </button>
+                </div>
+            </div>
+
+
+            <!-- VENUE 2 -->
+            <div class="venue-card" data-category="classroom">
+                <div class="venue-image">
+                    <div class="venue-icon">💻</div>
+                </div>
+
+                <div class="venue-content">
+                    <h3>Smart Classroom</h3>
+                    <p class="venue-location">📍 Block 34, Academic Area</p>
+
+                    <div class="venue-details">
+                        <span>👥 60 Capacity</span>
+                        <span>🖥️ Smart Display</span>
+                    </div>
+
+                    <div class="equipment">
+                        <span>Projector</span>
+                        <span>Whiteboard</span>
+                        <span>AC</span>
+                    </div>
+
+                    <button class="venue-book-btn"
+                        onclick="selectVenue('Smart Classroom')">
+                        Book This Venue
+                    </button>
+                </div>
+            </div>
+
+
+            <!-- VENUE 3 -->
+            <div class="venue-card" data-category="meeting">
+                <div class="venue-image">
+                    <div class="venue-icon">🤝</div>
+                </div>
+
+                <div class="venue-content">
+                    <h3>Conference Room</h3>
+                    <p class="venue-location">📍 Administration Block</p>
+
+                    <div class="venue-details">
+                        <span>👥 30 Capacity</span>
+                        <span>📊 Meeting Space</span>
+                    </div>
+
+                    <div class="equipment">
+                        <span>Display</span>
+                        <span>Microphone</span>
+                        <span>AC</span>
+                    </div>
+
+                    <button class="venue-book-btn"
+                        onclick="selectVenue('Conference Room')">
+                        Book This Venue
+                    </button>
+                </div>
+            </div>
+
+
+            <!-- VENUE 4 -->
+            <div class="venue-card" data-category="classroom">
+                <div class="venue-image">
+                    <div class="venue-icon">📚</div>
+                </div>
+
+                <div class="venue-content">
+                    <h3>Seminar Hall</h3>
+                    <p class="venue-location">📍 Block 25, Campus</p>
+
+                    <div class="venue-details">
+                        <span>👥 150 Capacity</span>
+                        <span>🎓 Seminar Space</span>
+                    </div>
+
+                    <div class="equipment">
+                        <span>Projector</span>
+                        <span>Audio System</span>
+                        <span>AC</span>
+                    </div>
+
+                    <button class="venue-book-btn"
+                        onclick="selectVenue('Seminar Hall')">
+                        Book This Venue
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- BOOKING SECTION -->
+    <section class="booking-section" id="booking">
+
+        <div class="booking-container">
+
+            <div class="booking-heading">
+                <p class="section-tag">RESERVE YOUR SPACE</p>
+                <h2>Book a Campus Venue</h2>
+                <p>Fill in the details below to request your venue reservation.</p>
+            </div>
+
+            <form id="bookingForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="studentName">Student Name</label>
+                        <input type="text" id="studentName"
+                            name="studentName"
+                            placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentEmail">Email Address</label>
+                        <input type="email" id="studentEmail"
+                            name="studentEmail"
+                            placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventName">Event Name</label>
+                        <input type="text" id="eventName"
+                            name="eventName"
+                            placeholder="Enter event name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="venueSelect">Select Venue</label>
+                        <select id="venueSelect" name="venue" required>
+                            <option value="">Choose a venue</option>
+                            <option value="Main Auditorium">Main Auditorium</option>
+                            <option value="Smart Classroom">Smart Classroom</option>
+                            <option value="Conference Room">Conference Room</option>
+                            <option value="Seminar Hall">Seminar Hall</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookingDate">Booking Date</label>
+                        <input type="date" id="bookingDate" name="bookingDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookingTime">Time Slot</label>
+                        <select id="bookingTime" name="bookingTime" required>
+                            <option value="">Select time slot</option>
+                            <option value="09:00 AM - 11:00 AM">09:00 AM - 11:00 AM</option>
+                            <option value="11:00 AM - 01:00 PM">11:00 AM - 01:00 PM</option>
+                            <option value="02:00 PM - 04:00 PM">02:00 PM - 04:00 PM</option>
+                            <option value="04:00 PM - 06:00 PM">04:00 PM - 06:00 PM</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="attendance">Expected Attendance</label>
+                        <input type="number" id="attendance"
+                            name="expectedAttendance"
+                            placeholder="Number of attendees" min="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventType">Event Type</label>
+                        <select id="eventType" name="eventType" required>
+                            <option value="">Select event type</option>
+                            <option value="Workshop">Workshop</option>
+                            <option value="Seminar">Seminar</option>
+                            <option value="Meeting">Meeting</option>
+                            <option value="Competition">Competition</option>
+                            <option value="Cultural Event">Cultural Event</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <!-- EQUIPMENT -->
+                <div class="equipment-section">
+
+                    <h3>Required Equipment</h3>
+                    <p>Select the equipment required for your event.</p>
+
+                    <div class="equipment-grid">
+
+                        <label class="equipment-option">
+                            <input type="checkbox" name="equipment" value="Projector">
+                            <span>📽️ Projector</span>
+                        </label>
+
+                        <label class="equipment-option">
+                            <input type="checkbox" name="equipment" value="Microphone">
+                            <span>🎤 Microphone</span>
+                        </label>
+
+                        <label class="equipment-option">
+                            <input type="checkbox" name="equipment" value="Speakers">
+                            <span>🔊 Speakers</span>
+                        </label>
+
+                        <label class="equipment-option">
+                            <input type="checkbox" name="equipment" value="Whiteboard">
+                            <span>📝 Whiteboard</span>
+                        </label>
+
+                        <label class="equipment-option">
+                            <input type="checkbox" name="equipment" value="Computer">
+                            <span>💻 Computer</span>
+                        </label>
+
+                        <label class="equipment-option">
+                            <input type="checkbox" name="equipment" value="Internet">
+                            <span>🌐 Internet Access</span>
+                        </label>
+
+                    </div>
+                </div>
+
+
+                <div class="form-group full-width">
+                    <label for="eventDescription">Event Description</label>
+                    <textarea id="eventDescription"
+                        name="eventDescription"
+                        placeholder="Describe your event..."
+                        rows="4"></textarea>
+                </div>
+
+                <button type="submit" class="submit-booking-btn">
+                    Submit Booking Request
+                </button>
+
+            </form>
+
+            <div id="bookingSuccess" class="booking-success" style="display:none;">
+    <h3>🎉 Booking Request Submitted!</h3>
+    <p>Your venue reservation request has been submitted successfully.</p>
+    <p>You can check its status from the My Bookings section.</p>
+</div>
+
+        </div>
+    </section>
+
+
+    <!-- MY BOOKINGS -->
+    <section class="my-bookings-section" id="my-bookings">
+
+        <div class="section-heading">
+            <p class="section-tag">BOOKING MANAGEMENT</p>
+            <h2>My Reservations</h2>
+            <p>Track the status of your venue booking requests.</p>
+        </div>
+
+        <div class="bookings-container" id="bookingsContainer">
+            <!-- Booking cards will be generated using JavaScript -->
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-logo">Campus<span>Reserve</span></div>
+
+        <p>Campus Venue Reservation System</p>
+
+        <p class="footer-bottom">
+            © 2026 CampusReserve. All rights reserved.
+        </p>
+    </footer>
+
+
+    <script src="assets/js/script.js"></script>
+
+    <!-- Footer -->
+<footer class="site-footer">
+    <div class="footer-container">
+
+        <div class="footer-section">
+            <h2>Campus Venue Reservation</h2>
+            <p>
+                A simple and efficient platform for students
+                to reserve campus venues for events and activities.
+            </p>
+        </div>
+
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="index.html#venues">Explore Venues</a>
+            <a href="my-bookings.html">My Bookings</a>
+            <a href="admin.html">Admin Dashboard</a>
+        </div>
+
+        <div class="footer-section">
+            <h3>Campus Facilities</h3>
+            <p>Auditorium</p>
+            <p>Seminar Hall</p>
+            <p>Conference Room</p>
+            <p>Open Ground</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Campus Venue Reservation System. All rights reserved.</p>
+        <p>Designed for campus event management.</p>
+    </div>
+</footer>
+
+</body>
+</html>
